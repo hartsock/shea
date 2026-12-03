@@ -21,8 +21,8 @@ TAGLINE = "Shawn Hartsock's Experimental Agent"
 BRAND = {
     "NEWT_BRAND_NAME": NAME,
     "NEWT_BRAND_TAGLINE": TAGLINE,
-    # LOGO_DIR / LOGO_PREFIX stay unset until shea has art; newt falls back
-    # to its own logo gracefully.
+    # LOGO_DIR / LOGO_PREFIX stay unset until the runtime override is wired;
+    # newt falls back to its own logo gracefully.
 }
 
 
@@ -39,6 +39,8 @@ def main(argv: list[str] | None = None) -> None:
     """``shea [newt args...]`` — run ``newt`` wearing the shea brand."""
     newt = shutil.which("newt")
     if newt is None:
-        sys.exit("shea: `newt` not on PATH (cargo install --path newt-agent/newt-cli)")
+        sys.exit(
+            "shea: optional TUI launcher requires a `newt` executable on PATH"
+        )
     args = sys.argv[1:] if argv is None else argv
     os.execve(newt, [newt, *args], apply_brand(dict(os.environ)))
